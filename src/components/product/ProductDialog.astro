@@ -1,0 +1,34 @@
+---
+import type { Settings } from '../../types/menu.ts';
+import { PRODUCT_NOTE_LIMIT } from '../../core/cart/limits.ts';
+import Dialog from '../ui/Dialog.astro';
+import Quantity from './Quantity.astro';
+import Icon from '../ui/Icon.astro';
+interface Props { settings: Settings }
+const { settings } = Astro.props;
+const interactive = settings.mode === 'interactive';
+---
+<Dialog id="product-dialog" title="Detalle del producto">
+  <div class="product-detail">
+    {settings.photos && <div class="food-image product-detail__photo" data-food-image>
+      <img data-detail-image alt="" width="360" height="360" decoding="async" hidden />
+      <span class="food-placeholder"><Icon name="utensils" size={30} /></span>
+    </div>}
+    <p data-detail-description></p>
+    {settings.prices && <p class="product-detail__price" data-detail-price></p>}
+    <p class="tag tag--error" data-detail-sold hidden>Agotado</p>
+    {interactive && <form id="product-form" class="product-form" novalidate>
+      <Quantity />
+      {settings.notes && <div class="field">
+        <label for="product-note">Observación <span class="muted">(opcional)</span></label>
+        <textarea class="control" id="product-note" rows="2" maxlength={PRODUCT_NOTE_LIMIT}
+          placeholder="Ej. sin cebolla"></textarea>
+      </div>}
+      <p class="field-error" data-product-error role="status" hidden></p>
+    </form>}
+  </div>
+  <Fragment slot="actions">
+    {interactive && <button type="submit" class="button button--primary" form="product-form" data-submit-product>Agregar</button>}
+    <button type="button" class="button button--secondary" data-close-dialog data-detail-back>Volver al menú</button>
+  </Fragment>
+</Dialog>

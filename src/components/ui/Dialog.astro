@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<dialog id={id} class="drawer" aria-labelledby={`${id}-title`}>
+  <header class="drawer__head">
+    <h2 id={`${id}-title`} tabindex="-1" data-dialog-title autofocus>{title}</h2>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Cerrar"><Icon name="close" size={18} /></button>
+  </header>
+  <div class="drawer__body"><slot /></div>
+  {Astro.slots.has('actions') && <div class="drawer__actions"><slot name="actions" /></div>}
+</dialog>

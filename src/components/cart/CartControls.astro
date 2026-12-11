@@ -1,0 +1,34 @@
+---
+import Icon from '../ui/Icon.astro';
+import Dialog from '../ui/Dialog.astro';
+import CartSummary from './CartSummary.astro';
+---
+<p class="sr-only" role="status" data-cart-status></p>
+<button class="cart-bar" type="button" data-cart-bar hidden>
+  <span class="cart-bar__icon"><Icon name="bag" size={22} /></span>
+  <span class="cart-bar__count" data-cart-count></span>
+  <span class="cart-bar__total" data-cart-total></span>
+  <span class="cart-bar__label">Ver pedido <Icon name="arrow" size={17} /></span>
+</button>
+<Dialog id="cart-dialog" title="Tu pedido">
+  <CartSummary />
+</Dialog>
+<Dialog id="clear-cart-dialog" title="¿Vaciar el pedido?">
+  <p>Se quitarán todos los productos que agregaste.</p>
+  <Fragment slot="actions">
+    <button type="button" class="button button--secondary" data-close-dialog>Cancelar</button>
+    <button type="button" class="button button--primary" data-confirm-clear>Vaciar pedido</button>
+  </Fragment>
+</Dialog>
+<template data-cart-item-template>
+  <li class="cart-item">
+    <div class="cart-item__info"><b data-line-name></b><span class="muted" data-line-quantity></span></div>
+    <strong data-line-subtotal></strong>
+    <p class="cart-item__note muted" data-line-note></p>
+    <span class="tag tag--error cart-item__issue" data-line-unavailable>Ya no disponible</span>
+    <div class="cart-item__actions">
+      <button class="icon-button" type="button" data-edit-line><Icon name="edit" size={17} /></button>
+      <button class="icon-button" type="button" data-remove-line><Icon name="trash" size={17} /></button>
+    </div>
+  </li>
+</template>

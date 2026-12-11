@@ -1,0 +1,29 @@
+---
+import type { Product } from '../../types/menu.ts';
+import { clientImage } from '../../core/config/load.ts';
+import FoodImage from '../ui/FoodImage.astro';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  product: Product; slug: string; photos: boolean; layout: 'grid' | 'list';
+  interactive: boolean; price?: string | undefined;
+}
+const { product, slug, photos, layout, interactive, price } = Astro.props;
+---
+<article class:list={['product-card', { 'product-card--sold': !product.available, 'product-card--text': !photos }]}
+  data-product={product.id} data-available={String(product.available)} data-price={price === undefined ? undefined : product.priceCents}>
+  {photos && <FoodImage image={clientImage(slug, product.image)} alt={product.imageAlt ?? ''} variant={layout === 'list' ? 'list' : 'card'} />}
+  <div class="product-card__content">
+    <h3 class="product-card__title" data-product-name>
+      <button type="button" class="product-card__open" data-open-product={product.id} disabled>{product.name}</button>
+    </h3>
+    <p class="product-card__desc" data-product-description>{product.description}</p>
+    <div class="product-card__end">
+      <div class="product-card__price">
+        {price !== undefined && <span>{price}</span>}
+        {!product.available && <span class="tag tag--error">Agotado</span>}
+      </div>
+      {interactive && <button class="icon-button product-card__add" type="button" data-add-product={product.id}
+        disabled aria-label={`Agregar ${product.name}`}><Icon name="plus" size={19} /></button>}
+    </div>
+  </div>
+</article>

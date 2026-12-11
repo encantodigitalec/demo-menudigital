@@ -1,0 +1,46 @@
+---
+import type { Client } from '../../types/menu.ts';
+import { activeCatalog } from '../../core/catalog/index.ts';
+import { moneyFormatter } from '../../core/pricing/money.ts';
+import Icon from '../ui/Icon.astro';
+import ProductCard from './ProductCard.astro';
+import Promotions from './Promotions.astro';
+import Categories from './Categories.astro';
+import Search from './Search.astro';
+interface Props { client: Client }
+const { client } = Astro.props;
+const { business, theme, settings, menu } = client;
+const { categories, productsByCategory, products, promotions } = activeCatalog(menu);
+const formatMoney = moneyFormatter(business.locale, business.currency);
+const interactive = settings.mode === 'interactive';
+---
+<div class="catalog-controls wrapper">
+  {settings.search && products.size > 0 && <Search />}
+  <Categories categories={categories} slug={business.slug} photos={settings.photos} />
+</div>
+<div class="catalog-content wrapper">
+  <div class="catalog-column">
+    <Promotions client={client} promotions={promotions} products={products} formatMoney={formatMoney} />
+    <div class="catalog-categories">
+      {categories.map(category => (
+        <section aria-labelledby={`categoria-${category.id}`} data-category={category.id}>
+          <h2 id={`categoria-${category.id}`} tabindex="-1">{category.name}</h2>
+          <div class="products">
+            {productsByCategory.get(category.id)?.map(product => (
+              <ProductCard product={product} slug={business.slug} layout={theme.layout} photos={settings.photos} interactive={interactive}
+                price={settings.prices ? formatMoney(product.priceCents) : undefined} />
+            ))}
+          </div>
+        </section>
+      ))}
+      {products.size === 0 && <div class="empty-state"><Icon name="utensils" /><p>El catálogo todavía no tiene productos.</p></div>}
+      <div class="empty-state search-empty" data-search-empty hidden>
+        <Icon name="search" />
+        <h2>Sin resultados</h2>
+        <p class="muted">Prueba con otro nombre o ingrediente.</p>
+        <button type="button" class="button button--secondary" data-reset-search>Limpiar búsqueda</button>
+      </div>
+    </div>
+  </div>
+  <slot />
+</div>

@@ -1,0 +1,210 @@
+{
+  "categories": [
+    {
+      "id": "rapida",
+      "name": "Comida rápida",
+      "order": 0,
+      "enabled": true
+    },
+    {
+      "id": "carta",
+      "name": "A la carta",
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "postres",
+      "name": "Postres",
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "order": 3,
+      "enabled": true
+    }
+  ],
+  "products": [
+    {
+      "id": "hamburguesa",
+      "categoryId": "rapida",
+      "name": "Hamburguesa clásica",
+      "description": "Carne a la parrilla, queso, tomate y lechuga en pan tostado.",
+      "priceCents": 550,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 0,
+      "image": "images/hamburguesa.webp",
+      "imageAlt": "Hamburguesa clásica"
+    },
+    {
+      "id": "papas",
+      "categoryId": "rapida",
+      "name": "Papas crujientes",
+      "description": "Papas doradas con sal y salsa de la casa.",
+      "priceCents": 199,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 1,
+      "image": "images/papas.webp",
+      "imageAlt": "Papas crujientes"
+    },
+    {
+      "id": "alitas",
+      "categoryId": "rapida",
+      "name": "Alitas BBQ",
+      "description": "Alitas glaseadas con salsa barbacoa y un toque picante.",
+      "priceCents": 690,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 2,
+      "image": "images/alitas.webp",
+      "imageAlt": "Alitas BBQ"
+    },
+    {
+      "id": "hot-dog",
+      "categoryId": "rapida",
+      "name": "Hot dog especial",
+      "description": "Salchicha a la plancha, repollo y aderezo de mostaza.",
+      "priceCents": 420,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 3,
+      "image": "images/hot-dog.webp",
+      "imageAlt": "Hot dog especial"
+    },
+    {
+      "id": "pollo",
+      "categoryId": "carta",
+      "name": "Pollo a la plancha",
+      "description": "Pechuga a la plancha, arroz y vegetales salteados.",
+      "priceCents": 850,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 4,
+      "image": "images/pollo.webp",
+      "imageAlt": "Pollo a la plancha"
+    },
+    {
+      "id": "churrasco",
+      "categoryId": "carta",
+      "name": "Churrasco",
+      "description": "Carne a la plancha con huevo frito, papas y arroz.",
+      "priceCents": 1090,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 5,
+      "image": "images/churrasco.webp",
+      "imageAlt": "Churrasco"
+    },
+    {
+      "id": "camarones",
+      "categoryId": "carta",
+      "name": "Camarones al ajillo",
+      "description": "Camarones al ajo y limón, con arroz blanco.",
+      "priceCents": 1190,
+      "available": false,
+      "enabled": true,
+      "featured": false,
+      "order": 6,
+      "image": "images/camarones.webp",
+      "imageAlt": "Camarones al ajillo"
+    },
+    {
+      "id": "sandwich",
+      "categoryId": "rapida",
+      "name": "Sándwich de pollo",
+      "description": "Pollo crujiente, lechuga y mayonesa en pan brioche.",
+      "priceCents": 570,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 7,
+      "image": "images/sandwich.webp",
+      "imageAlt": "Sándwich de pollo"
+    },
+    {
+      "id": "brownie",
+      "categoryId": "postres",
+      "name": "Brownie con helado",
+      "description": "Brownie tibio de chocolate con helado de vainilla.",
+      "priceCents": 350,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 8,
+      "image": "images/brownie.webp",
+      "imageAlt": "Brownie con helado"
+    },
+    {
+      "id": "helado",
+      "categoryId": "postres",
+      "name": "Helado de fresa",
+      "description": "Dos bolas de helado cremoso de fresa.",
+      "priceCents": 275,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 9,
+      "image": "images/helado.webp",
+      "imageAlt": "Helado de fresa"
+    },
+    {
+      "id": "limonada",
+      "categoryId": "bebidas",
+      "name": "Limonada natural",
+      "description": "Limón fresco, hielo y un toque de menta.",
+      "priceCents": 220,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 10,
+      "image": "images/limonada.webp",
+      "imageAlt": "Limonada natural"
+    },
+    {
+      "id": "combo",
+      "categoryId": "rapida",
+      "name": "Combo clásico",
+      "description": "Hamburguesa clásica con una porción de papas crujientes.",
+      "priceCents": 720,
+      "available": true,
+      "enabled": true,
+      "featured": true,
+      "order": 11,
+      "image": "images/combo.webp",
+      "imageAlt": "Combo clásico"
+    },
+    {
+      "id": "agua",
+      "categoryId": "bebidas",
+      "name": "Agua mineral",
+      "description": "Agua mineral fría, 500 ml.",
+      "priceCents": 125,
+      "available": true,
+      "enabled": true,
+      "featured": false,
+      "order": 12
+    }
+  ],
+  "promotions": [
+    {
+      "productId": "combo",
+      "order": 0,
+      "enabled": true
+    },
+    {
+      "productId": "brownie",
+      "title": "Brownie con helado",
+      "order": 1,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+---
+import Icon from '../ui/Icon.astro';
+import CartSummary from './CartSummary.astro';
+---
+<aside class="cart-sidebar" aria-labelledby="cart-heading" data-cart-sidebar>
+  <div class="cart-sidebar__head">
+    <Icon name="bag" size={22} />
+    <h2 id="cart-heading">Tu pedido</h2>
+    <span class="tag tag--neutral" data-cart-count hidden></span>
+  </div>
+  <CartSummary />
+</aside>

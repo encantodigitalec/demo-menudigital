@@ -1,0 +1,33 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import type { Client } from '../types/menu.ts';
+interface Props { client: Client }
+const { client } = Astro.props;
+const { business, theme } = client;
+const palette = theme.palettes[theme.mode];
+const tokens = Object.entries(palette).map(([name, value]) => {
+  const token = name === 'onAccent' ? 'on-accent' : name;
+  return `--${token}:${value}`;
+});
+tokens.push(`--radius:${theme.radius}px`, `--shadow:${theme.shadow === 'none' ? 'none' : '0 2px 12px #1b21110b'}`);
+if (theme.font === 'humanist') tokens.push('--font:Trebuchet MS,system-ui,sans-serif');
+---
+<BaseLayout title={business.name ?? 'Menú digital'} locale={business.locale} description={business.description}>
+  <Fragment slot="head">
+    <noscript><style is:inline>
+      .search-panel, .cart-sidebar, [data-add-product] { display: none !important; }
+      .product-card .product-card__desc { display: block !important; }
+    </style></noscript>
+  </Fragment>
+  <div class="menu-page" data-theme={theme.mode} data-layout={theme.layout} style={tokens.join(';')}>
+    <a href="#catalogo" class="button button--primary skip-link">Saltar al catálogo</a>
+    <header class="site-header">
+      <div class="wrapper">
+        <div class="site-label"><span class="site-symbol"><Icon name="utensils" size={19} /></span> Carta digital</div>
+        {business.demo && <span class="tag tag--neutral">Demostración</span>}
+      </div>
+    </header>
+    <slot />
+  </div>
+</BaseLayout>

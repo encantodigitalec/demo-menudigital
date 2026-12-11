@@ -1,0 +1,53 @@
+---
+import type { Client } from '../../types/menu.ts';
+import { addressLimit, methodIds, methodLabels, nameLimit, referenceLimit, tableLimit } from '../../core/checkout/order.ts';
+import { GENERAL_NOTE_LIMIT } from '../../core/cart/limits.ts';
+import Dialog from '../ui/Dialog.astro';
+import Icon from '../ui/Icon.astro';
+import Field from './Field.astro';
+interface Props { client: Client }
+const { client: { business, settings } } = Astro.props;
+const methods = methodIds.filter(method => settings.methods[method]);
+---
+<Dialog id="checkout-dialog" title="Datos del pedido">
+  <form id="checkout-form" class="checkout-form" novalidate data-qr={String(settings.tableQr)} data-phone={business.whatsapp}>
+    <fieldset class="checkout-methods">
+      <legend>Modalidad</legend>
+      <div class="method-options">
+        {methods.map(method => (
+          <label><input type="radio" name="method" value={method} checked={methods.length === 1} /> <span>{methodLabels[method]}</span></label>
+        ))}
+      </div>
+      <p class="field-error" id="checkout-method-error" hidden>Elige una modalidad de pedido.</p>
+    </fieldset>
+    <Field field="name" label="Nombre" max={nameLimit} required autocomplete="name" />
+    {settings.methods.delivery && <>
+      <Field field="address" label="Dirección" max={addressLimit} required autocomplete="street-address" method="delivery" />
+      <Field field="reference" label="Referencia" max={referenceLimit} method="delivery" />
+      <p class="checkout-notice" data-for-method="delivery" hidden>{settings.deliveryNotice}</p>
+    </>}
+    {settings.methods.table && <Field field="table" label="Número de mesa" max={tableLimit} required method="table" autocomplete="off"
+      help="Introduce el número o código de tu mesa." />}
+    {settings.methods.pickup && <p class="checkout-notice" data-for-method="pickup" hidden>El negocio confirmará la hora de retiro.</p>}
+    {settings.notes && <Field field="note" label="Observaciones generales" max={GENERAL_NOTE_LIMIT} rows={2} />}
+    <div class="cart-total"><span>Subtotal de productos</span><strong data-checkout-subtotal></strong></div>
+    <p class="checkout-notice" data-closed-warning hidden>El negocio figura cerrado. Puedes preparar tu pedido para que lo confirme cuando esté disponible.</p>
+  </form>
+  <section class="checkout-review" data-checkout-review hidden>
+    <div class="field">
+      <label for="order-message">Mensaje del pedido</label>
+      <textarea id="order-message" class="control order-message" rows="9" readonly></textarea>
+    </div>
+    <p class="checkout-notice" data-demo-whatsapp hidden>Esta demo permite copiar el mensaje. El número de WhatsApp aún no está configurado.</p>
+    <p class="checkout-notice" data-long-message hidden>El mensaje es largo. Cópialo y pégalo en el chat de WhatsApp.</p>
+    <p data-send-instructions hidden>Envía el mensaje desde WhatsApp. El negocio debe confirmar disponibilidad, precio, pago y entrega.</p>
+    <p class="checkout-notice" data-closed-warning hidden>El negocio figura cerrado. Puedes preparar tu pedido para que lo confirme cuando esté disponible.</p>
+    <button class="button button--secondary" type="button" data-copy-order><Icon name="copy" size={17} /> Copiar mensaje</button>
+    <p class="muted" role="status" data-copy-status hidden></p>
+  </section>
+  <Fragment slot="actions">
+    <button type="button" class="button button--secondary" data-back-checkout>Volver</button>
+    <button type="submit" form="checkout-form" class="button button--primary" data-review-order>Revisar pedido <Icon name="arrow" size={17} /></button>
+    <a class="button button--whatsapp" data-whatsapp target="_blank" rel="noopener noreferrer" hidden><Icon name="message" /> Abrir WhatsApp</a>
+  </Fragment>
+</Dialog>

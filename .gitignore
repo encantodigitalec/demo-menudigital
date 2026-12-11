@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/
+.env*
+qr-output/
+*.local
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+.cache/
+.DS_Store
+Thumbs.db

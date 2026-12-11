@@ -1,0 +1,18 @@
+{
+  "mode": "interactive",
+  "search": true,
+  "photos": true,
+  "prices": true,
+  "notes": true,
+  "promotions": true,
+  "promotionFormat": "carousel",
+  "methods": {
+    "delivery": true,
+    "pickup": true,
+    "table": true
+  },
+  "hours": true,
+  "location": true,
+  "tableQr": true,
+  "deliveryNotice": "El costo de envío y el total final se confirman por WhatsApp."
+}

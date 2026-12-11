@@ -1,0 +1,23 @@
+---
+import type { Client } from '../../types/menu.ts';
+import Icon from '../ui/Icon.astro';
+interface Props { client: Client }
+const { client: { business, settings } } = Astro.props;
+const hours = settings.hours ? business.hours : undefined;
+const address = settings.location ? business.address : undefined;
+const mapUrl = settings.location ? business.mapUrl : undefined;
+const weekdays = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+---
+{(hours || address || mapUrl) && (
+  <div class="business-info">
+    {hours && <details>
+      <summary><Icon name="clock" size={18} /> Horarios
+        <span data-business-status data-schedule={JSON.stringify(hours)} data-time-zone={business.timeZone} hidden></span>
+      </summary>
+      <ul>{hours.map((intervals, i) => <li><b>{weekdays[i]}</b> {intervals.map(entry => `${entry.start}–${entry.end}`).join(', ') || 'Cerrado'}</li>)}</ul>
+    </details>}
+    {(address || mapUrl) && <div class="business-location"><Icon name="pin" size={18} />
+      {mapUrl ? <a href={mapUrl} target="_blank" rel="noopener noreferrer">{address ?? 'Ver ubicación'}</a> : address}
+    </div>}
+  </div>
+)}

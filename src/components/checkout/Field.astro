@@ -1,0 +1,17 @@
+---
+interface Props {
+  field: string; label: string; max: number; required?: boolean; autocomplete?: string;
+  rows?: number; method?: 'delivery' | 'table'; help?: string;
+}
+const { field, label, max, required, autocomplete, rows, method, help } = Astro.props;
+const id = `checkout-${field}`;
+const description = `${id}-error${help ? ` ${id}-help` : ''}`;
+---
+<div class="field" data-for-method={method} hidden={!!method}>
+  <label for={id}>{label} {!required && <span class="muted">(opcional)</span>}</label>
+  {rows ? <textarea class="control" id={id} name={field} maxlength={max} rows={rows} aria-describedby={description} />
+    : <input class="control" id={id} name={field} type="text" maxlength={max} required={required} autocomplete={autocomplete}
+        aria-describedby={description} />}
+  {help && <p id={`${id}-help`} class="muted">{help}</p>}
+  <p class="field-error" id={`${id}-error`} hidden></p>
+</div>

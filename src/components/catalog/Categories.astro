@@ -1,0 +1,21 @@
+---
+import type { Category } from '../../types/menu.ts';
+import { clientImage } from '../../core/config/load.ts';
+import Icon from '../ui/Icon.astro';
+interface Props { categories: Category[]; slug: string; photos: boolean }
+const { categories, slug, photos } = Astro.props;
+---
+{categories.length > 0 && (
+  <nav class="categories" aria-label="Categorías" data-categories>
+    <div class="categories__track">
+      <a href="#catalogo" aria-current="location"><Icon name="menu" size={17} /> Todo el menú</a>
+      {categories.map(category => {
+        const image = photos ? clientImage(slug, category.image) : undefined;
+        return <a href={`#categoria-${category.id}`} data-category-link={category.id}>
+          {image && <img src={image.src} width="24" height="24" loading="lazy" decoding="async" alt="" />}
+          {category.name}
+        </a>;
+      })}
+    </div>
+  </nav>
+)}

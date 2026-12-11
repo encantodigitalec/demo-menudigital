@@ -1,0 +1,59 @@
+---
+import type { GetStaticPaths } from 'astro';
+import MenuLayout from '../../layouts/MenuLayout.astro';
+import Cover from '../../components/business/Cover.astro';
+import BusinessInfo from '../../components/business/BusinessInfo.astro';
+import Footer from '../../components/business/Footer.astro';
+import Catalog from '../../components/catalog/Catalog.astro';
+import ProductDialog from '../../components/product/ProductDialog.astro';
+import CartSidebar from '../../components/cart/CartSidebar.astro';
+import CartControls from '../../components/cart/CartControls.astro';
+import CheckoutDialog from '../../components/checkout/CheckoutDialog.astro';
+import { loadClients } from '../../core/config/load.ts';
+import '../../styles/catalog.css';
+import '../../styles/dialog.css';
+import '../../styles/cart.css';
+import '../../styles/checkout.css';
+
+export const getStaticPaths = (() => loadClients().map(client => ({
+  params: { slug: client.business.slug }, props: { client },
+}))) satisfies GetStaticPaths;
+const { client } = Astro.props;
+const interactive = client.settings.mode === 'interactive';
+---
+<MenuLayout client={client}>
+  <main data-menu data-locale={client.business.locale} data-currency={client.business.currency} data-slug={interactive ? client.business.slug : undefined}>
+    <div class="wrapper menu-intro">
+      <Cover client={client} />
+      <BusinessInfo client={client} />
+      {interactive && <p class="storage-warning" data-storage-warning hidden>El pedido podría perderse al cerrar o recargar esta página.</p>}
+      <noscript>{client.settings.mode === 'interactive' && <p>Activa JavaScript para preparar un pedido. El menú se puede consultar igualmente.</p>}</noscript>
+    </div>
+    <div id="catalogo" tabindex="-1"><Catalog client={client}>{interactive && <CartSidebar />}</Catalog></div>
+    <ProductDialog settings={client.settings} />
+    {interactive && <><CartControls /><CheckoutDialog client={client} /></>}
+  </main>
+  <Footer client={client} />
+</MenuLayout>
+<script>
+  import { initCatalog } from '../../scripts/catalog.ts';
+  import { initDialogs } from '../../scripts/dialog.ts';
+  import { initProducts, readProducts } from '../../scripts/products.ts';
+  import { initCart } from '../../scripts/cart.ts';
+  import { initCheckout } from '../../scripts/checkout.ts';
+  import { initHours } from '../../scripts/hours.ts';
+  import { moneyFormatter } from '../../core/pricing/money.ts';
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (menu) {
+    const formatMoney = moneyFormatter(menu.dataset['locale']!, menu.dataset['currency']!);
+    initCatalog(menu);
+    initDialogs(menu);
+    initHours(menu);
+    const products = readProducts(menu);
+    const detail = initProducts(menu, products, formatMoney);
+    if (menu.dataset['slug']) {
+      const cart = initCart(menu, products, formatMoney, detail);
+      initCheckout(menu, cart, formatMoney);
+    }
+  }
+</script>

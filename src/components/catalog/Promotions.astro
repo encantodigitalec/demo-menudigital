@@ -1,0 +1,36 @@
+---
+import type { Client, Product } from '../../types/menu.ts';
+import { clientImage } from '../../core/config/load.ts';
+import FoodImage from '../ui/FoodImage.astro';
+import Icon from '../ui/Icon.astro';
+interface Props {
+  client: Client; promotions: Client['menu']['promotions']; products: Map<string, Product>; formatMoney: (cents: number) => string;
+}
+const { client, promotions, products, formatMoney } = Astro.props;
+const { business, settings } = client;
+const list = settings.promotionFormat === 'banner' ? promotions.slice(0, 1) : promotions;
+---
+{settings.promotions && list.length > 0 && (
+  <section class="promotions" aria-labelledby="promociones-title" data-promotions>
+    <div class="section-heading">
+      <h2 id="promociones-title">Promociones</h2>
+      {settings.promotionFormat === 'carousel' && list.length > 1 && <div class="promotion-actions" data-promo-actions hidden>
+        <button type="button" class="icon-button" aria-label="Promoción anterior" data-promo-step="-1"><Icon name="left" size={18} /></button>
+        <button type="button" class="icon-button" aria-label="Siguiente promoción" data-promo-step="1"><Icon name="right" size={18} /></button>
+      </div>}
+    </div>
+    <div class:list={['promotions__track', `promotions__track--${settings.promotionFormat}`]} data-promo-track>
+      {list.map(promo => {
+        const product = products.get(promo.productId)!;
+        return <article class:list={['promotion-card', { 'promotion-card--text': !settings.photos }]}>
+          <div class="promotion-card__copy">
+            <h3><button type="button" class="product-card__open" data-open-product={product.id} disabled>{promo.title ?? product.name}</button></h3>
+            <p>{product.description}</p>
+            {settings.prices && <span class="promotion-card__price">{formatMoney(product.priceCents)}</span>}
+          </div>
+          {settings.photos && <FoodImage image={clientImage(business.slug, promo.image ?? product.image)} variant="promotion" />}
+        </article>;
+      })}
+    </div>
+  </section>
+)}

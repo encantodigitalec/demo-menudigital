@@ -1,0 +1,12 @@
+---
+import type { Client } from '../../types/menu.ts';
+interface Props { client: Client }
+const { client: { business, settings } } = Astro.props;
+---
+<footer class="menu-footer">
+  <div class="wrapper">
+    <span>{business.name ?? 'Menú digital'}</span>
+    {settings.location && business.address && <span>{business.address}</span>}
+    {business.demo && <span>Catálogo y precios de demostración.</span>}
+  </div>
+</footer>

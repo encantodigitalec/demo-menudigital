@@ -1,0 +1,14 @@
+---
+import Icon from '../ui/Icon.astro';
+import { MAX_QUANTITY } from '../../core/cart/limits.ts';
+---
+<div class="field quantity-field">
+  <label for="product-quantity">Cantidad</label>
+  <div class="quantity">
+    <button type="button" class="icon-button" aria-label="Restar una unidad" data-quantity-step="-1"><Icon name="minus" /></button>
+    <input class="control" type="number" inputmode="numeric" id="product-quantity" min="1" max={MAX_QUANTITY}
+      step="1" value="1" aria-describedby="product-quantity-error" required />
+    <button type="button" class="icon-button" aria-label="Sumar una unidad" data-quantity-step="1"><Icon name="plus" /></button>
+  </div>
+  <p class="field-error" id="product-quantity-error" hidden>Ingresa una cantidad entera de 1 a {MAX_QUANTITY}.</p>
+</div>

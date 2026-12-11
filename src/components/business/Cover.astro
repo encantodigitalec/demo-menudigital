@@ -1,0 +1,17 @@
+---
+import type { Client } from '../../types/menu.ts';
+import { clientImage } from '../../core/config/load.ts';
+import FoodImage from '../ui/FoodImage.astro';
+interface Props { client: Client }
+const { client: { business, theme } } = Astro.props;
+const photo = theme.cover.enabled && clientImage(business.slug, business.cover);
+const logo = clientImage(business.slug, business.logo);
+---
+<section class:list={['cover', { 'cover--plain': !photo }]} style={`--cover-position:${theme.cover.position}`}>
+  {photo && <FoodImage image={photo} alt={business.coverAlt ?? ''} variant="cover" />}
+  <div class="cover__content">
+    {logo && <img class="cover__logo" src={logo.src} alt="" width="54" height="54" />}
+    <h1>{business.name ?? 'Menú digital'}</h1>
+    {business.description && <p>{business.description}</p>}
+  </div>
+</section>

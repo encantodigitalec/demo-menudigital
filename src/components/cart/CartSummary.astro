@@ -1,0 +1,22 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+<div data-cart-summary class="cart-summary">
+  <div class="empty-state cart-empty" data-cart-empty>
+    <Icon name="bag" />
+    <p><strong>Tu pedido está vacío</strong></p>
+    <p class="muted">Agrega lo que se te antoje del menú.</p>
+    <button type="button" class="button button--secondary" data-cart-menu disabled>Ver menú</button>
+  </div>
+  <div class="cart-populated" data-cart-populated hidden>
+    <ul class="cart-lines" data-cart-lines></ul>
+    <p class="field-error" data-unavailable hidden>Elimina los productos que ya no están disponibles para continuar.</p>
+    <div class="cart-price-change" data-changed-prices hidden>
+      <p>Hay precios actualizados. Revisa el subtotal de tu pedido.</p>
+      <button type="button" class="button button--secondary" data-accept-prices>Aceptar precios actuales</button>
+    </div>
+    <div class="cart-total"><span>Subtotal de productos</span><strong data-cart-total></strong></div>
+    <button type="button" class="button button--primary" data-cart-continue>Continuar <Icon name="arrow" size={17} /></button>
+    <button type="button" class="button button--quiet" data-clear-cart>Vaciar pedido</button>
+  </div>
+</div>
