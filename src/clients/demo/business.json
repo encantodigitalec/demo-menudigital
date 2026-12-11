@@ -4,6 +4,7 @@
   "description": "Comida rápida, platos a la carta y postres en un solo lugar.",
   "timeZone": "America/Guayaquil",
   "locale": "es-EC",
+  "whatsapp": "593999122191",
   "currency": "USD",
   "cover": "images/portada.webp",
   "coverAlt": "Hamburguesa clásica con papas sobre una mesa verde"

@@ -16,8 +16,9 @@ export function initCheckout(root: HTMLElement, cart: ReturnType<typeof initCart
   const message = review.querySelector<HTMLTextAreaElement>('#order-message')!;
   const send = dialog.querySelector<HTMLAnchorElement>('[data-whatsapp]')!;
   const instructions = review.querySelector<HTMLElement>('[data-send-instructions]')!;
-  const demo = review.querySelector<HTMLElement>('[data-demo-whatsapp]')!;
+  const noWhatsApp = review.querySelector<HTMLElement>('[data-no-whatsapp]')!;
   const long = review.querySelector<HTMLElement>('[data-long-message]')!;
+  const copy = review.querySelector<HTMLButtonElement>('[data-copy-order]')!;
   const copyStatus = review.querySelector<HTMLElement>('[data-copy-status]')!;
   const fields = ['name', 'address', 'reference', 'table', 'note'] as const;
   const subtotal = form.querySelector<HTMLElement>('[data-checkout-subtotal]')!;
@@ -114,12 +115,13 @@ export function initCheckout(root: HTMLElement, cart: ReturnType<typeof initCart
     if (link) send.href = link.url;
     else send.removeAttribute('href');
     instructions.hidden = !link;
-    demo.hidden = !!link;
+    noWhatsApp.hidden = !!link;
     long.hidden = !link?.manual;
+    copy.hidden = !!link && !link.manual;
     goToReview(true);
   });
 
-  review.querySelector('[data-copy-order]')!.addEventListener('click', async () => {
+  copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(message.value);
       copyStatus.textContent = 'Mensaje copiado.';

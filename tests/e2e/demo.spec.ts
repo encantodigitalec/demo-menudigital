@@ -9,6 +9,15 @@ test('catálogo estático, búsqueda y navegación por categorías', async ({ pa
   await page.goto('./');
   await page.getByRole('link', { name: /demostración/ }).click();
   await expect(page).toHaveURL(/\/demo\/$/);
+  const menu = page.locator('.menu-page');
+  const theme = page.getByRole('button', { name: 'Modo oscuro' });
+  await expect(theme).toHaveAttribute('aria-pressed', 'false');
+  await theme.click();
+  await expect(menu).toHaveCSS('background-color', 'rgb(23, 26, 23)');
+  await page.reload();
+  await expect(theme).toHaveAttribute('aria-pressed', 'true');
+  await theme.click();
+  await expect(menu).toHaveCSS('background-color', 'rgb(248, 247, 244)');
   await expect(page.locator('[data-product]')).toHaveCount(13);
   await expect(page.locator('.cover img')).toHaveAttribute('srcset', /480w/);
   await expect.poll(() => page.locator('.cover img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
@@ -80,10 +89,7 @@ test('detalle accesible, cantidades y carrito persistente', async ({ page }) => 
   await expect(cart.getByRole('button', { name: 'Ver menú' })).toBeFocused();
 });
 
-test('checkout por QR, domicilio, retiro y fallback de mensaje', async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
-    value: { writeText: async () => { throw new Error('Portapapeles bloqueado'); } },
-  }));
+test('checkout por QR, domicilio, retiro y mensaje precargado en WhatsApp', async ({ page }) => {
   await page.goto('./demo/?mesa=05');
   await page.locator('[data-add-product=papas]').click();
   const mobile = page.viewportSize()!.width < 1120;
@@ -106,12 +112,12 @@ test('checkout por QR, domicilio, retiro y fallback de mensaje', async ({ page }
   await checkout.locator('#checkout-table').fill('05');
   await review.click();
   await expect(message).toHaveValue(/Mesa: 05/);
-  await expect(checkout.locator('[data-demo-whatsapp]')).toBeVisible();
-  await expect(checkout.locator('[data-whatsapp]')).toBeHidden();
-  expect(await checkout.locator('[data-whatsapp]').getAttribute('href')).toBeNull();
-  await checkout.locator('[data-copy-order]').click();
-  await expect(message).toBeFocused();
-  expect(await message.evaluate((textarea: HTMLTextAreaElement) => textarea.selectionEnd)).toBe((await message.inputValue()).length);
+  await expect(checkout.locator('[data-copy-order]')).toBeHidden();
+  const send = checkout.getByRole('link', { name: 'Abrir WhatsApp' });
+  await expect(send).toBeVisible();
+  const chat = new URL((await send.getAttribute('href'))!);
+  expect(chat.origin + chat.pathname).toBe('https://wa.me/593999122191');
+  expect(chat.searchParams.get('text')).toBe(await message.inputValue());
 
   await back.click();
   await checkout.getByLabel('Domicilio').check();

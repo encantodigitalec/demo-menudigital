@@ -5,11 +5,11 @@ import type { Client } from '../types/menu.ts';
 interface Props { client: Client }
 const { client } = Astro.props;
 const { business, theme } = client;
-const palette = theme.palettes[theme.mode];
-const tokens = Object.entries(palette).map(([name, value]) => {
+const paletteTokens = (mode: typeof theme.mode) => Object.entries(theme.palettes[mode]).map(([name, value]) => {
   const token = name === 'onAccent' ? 'on-accent' : name;
-  return `--${token}:${value}`;
+  return [`--${token}`, value] as const;
 });
+const tokens = paletteTokens(theme.mode).map(([name, value]) => `${name}:${value}`);
 tokens.push(`--radius:${theme.radius}px`, `--shadow:${theme.shadow === 'none' ? 'none' : '0 2px 12px #1b21110b'}`);
 if (theme.font === 'humanist') tokens.push('--font:Trebuchet MS,system-ui,sans-serif');
 ---
@@ -25,9 +25,41 @@ if (theme.font === 'humanist') tokens.push('--font:Trebuchet MS,system-ui,sans-s
     <header class="site-header">
       <div class="wrapper">
         <div class="site-label"><span class="site-symbol"><Icon name="utensils" size={19} /></span> Carta digital</div>
-        {business.demo && <span class="tag tag--neutral">Demostración</span>}
+        {business.demo && <div class="site-header__actions">
+          <span class="tag tag--neutral">Demostración</span>
+          <button class="button button--secondary" type="button" data-theme-toggle data-slug={business.slug}
+            data-palettes={JSON.stringify({ light: paletteTokens('light'), dark: paletteTokens('dark') })}
+            aria-pressed={theme.mode === 'dark' ? 'true' : 'false'} hidden>Modo oscuro</button>
+        </div>}
       </div>
     </header>
     <slot />
   </div>
 </BaseLayout>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const menu = toggle?.closest<HTMLElement>('.menu-page');
+  if (toggle && menu) {
+    const palettes: Record<'light' | 'dark', [string, string][]> = JSON.parse(toggle.dataset['palettes']!);
+    const key = `menus:v1:${toggle.dataset['slug']}:theme`;
+
+    const setTheme = (mode: 'light' | 'dark') => {
+      for (const [name, value] of palettes[mode]) menu.style.setProperty(name, value);
+      menu.dataset['theme'] = mode;
+      toggle.setAttribute('aria-pressed', String(mode === 'dark'));
+    };
+
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') setTheme(saved);
+    } catch { /* The toggle also works when storage is blocked. */ }
+
+    toggle.addEventListener('click', () => {
+      const mode = menu.dataset['theme'] === 'dark' ? 'light' : 'dark';
+      setTheme(mode);
+      try { localStorage.setItem(key, mode); } catch { /* Keep the active theme. */ }
+    });
+    toggle.hidden = false;
+  }
+</script>

@@ -28,7 +28,7 @@ Pasaron las cinco pruebas unitarias acumuladas y `npm run check`. Chrome comprob
 
 ## Fase 6 · Checkout y WhatsApp
 
-Modalidades, errores junto a cada campo, datos de contacto en memoria y mensaje de texto. La URL con texto se limita a 1800 caracteres como medida de compatibilidad. Las URL largas ofrecen copiar y pegar, ya que el límite efectivo varía según plataforma. La demo carece de un destinatario configurado y ofrece vista previa y copia.
+Modalidades, errores junto a cada campo, datos de contacto en memoria y mensaje de texto. La demo abre WhatsApp con el pedido precargado. La URL con texto se limita a 1800 caracteres como medida de compatibilidad. Las URL largas ofrecen copiar y pegar, ya que el límite efectivo varía según plataforma.
 
 Pasaron ocho pruebas unitarias acumuladas y `npm run check`. En Chrome se verificaron las tres modalidades, QR `05`, edición de mesa, enfoque de errores, campos exclusivos por modalidad, copia con selección de respaldo, ausencia de destinatario y carrito conservado. Las pruebas unitarias verificaron codificación reversible, longitud y horarios en Guayaquil. [Documentación de WhatsApp](https://faq.whatsapp.com/5913398998672934/).
 

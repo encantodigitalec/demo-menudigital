@@ -20,7 +20,7 @@ Copia `src/clients/demo/` en `src/clients/<slug>/` y cambia `business.slug` para
 
 El modo interactivo requiere precios visibles y al menos una modalidad. Permite hasta 99 unidades por línea, 200 líneas, 200 caracteres por observación de producto y 300 por observación general. El botón `+` agrega una unidad. El diálogo permite ajustar la cantidad y añadir observaciones. El carrito usa `menus:v1:<slug>:cart` y guarda líneas y referencias de precios para la reconciliación. Los campos personales del pedido se mantienen en memoria durante la visita.
 
-Configura `whatsapp` con 8 a 15 dígitos internacionales, sin `+`, espacios ni separadores, y verifica que el negocio autorice el uso del número. Cuando se omite, la revisión ofrece copiar el mensaje, como en la demo.
+Configura `whatsapp` con 8 a 15 dígitos internacionales, sin `+`, espacios ni separadores, y verifica que el negocio autorice el uso del número. Cuando se omite, la revisión ofrece copiar el mensaje.
 
 Activa `tableQr` solo para menús interactivos que aceptan mesa. `?mesa=05` preselecciona la modalidad mesa y rellena el campo editable. Los códigos admiten hasta diez letras, números o guiones y empiezan con letra o número. El código indica el contexto del pedido y puede editarse.
 

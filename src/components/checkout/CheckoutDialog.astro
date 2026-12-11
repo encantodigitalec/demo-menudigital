@@ -38,11 +38,11 @@ const methods = methodIds.filter(method => settings.methods[method]);
       <label for="order-message">Mensaje del pedido</label>
       <textarea id="order-message" class="control order-message" rows="9" readonly></textarea>
     </div>
-    <p class="checkout-notice" data-demo-whatsapp hidden>Esta demo permite copiar el mensaje. El número de WhatsApp aún no está configurado.</p>
+    <p class="checkout-notice" data-no-whatsapp hidden>El número de WhatsApp aún no está configurado. Puedes copiar el mensaje.</p>
     <p class="checkout-notice" data-long-message hidden>El mensaje es largo. Cópialo y pégalo en el chat de WhatsApp.</p>
     <p data-send-instructions hidden>Envía el mensaje desde WhatsApp. El negocio debe confirmar disponibilidad, precio, pago y entrega.</p>
     <p class="checkout-notice" data-closed-warning hidden>El negocio figura cerrado. Puedes preparar tu pedido para que lo confirme cuando esté disponible.</p>
-    <button class="button button--secondary" type="button" data-copy-order><Icon name="copy" size={17} /> Copiar mensaje</button>
+    <button class="button button--secondary" type="button" data-copy-order hidden><Icon name="copy" size={17} /> Copiar mensaje</button>
     <p class="muted" role="status" data-copy-status hidden></p>
   </section>
   <Fragment slot="actions">
