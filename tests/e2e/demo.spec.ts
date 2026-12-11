@@ -7,9 +7,12 @@ test('catálogo estático, búsqueda y navegación por categorías', async ({ pa
   page.on('console', entry => { if (entry.type() === 'error') errors.push(entry.text()); });
   page.on('response', response => { if (response.status() >= 400) errors.push(response.url()); });
   await page.goto('./');
-  await page.getByRole('link', { name: /demostración/ }).click();
-  await expect(page).toHaveURL(/\/demo\/$/);
   const menu = page.locator('.menu-page');
+  await page.getByRole('link', { name: 'Modo oscuro' }).click();
+  await expect(menu).toHaveCSS('background-color', 'rgb(23, 26, 23)');
+  await page.goBack();
+  await page.getByRole('link', { name: 'Modo claro' }).click();
+  await expect(page).toHaveURL(/\/demo\/\?tema=claro$/);
   const theme = page.getByRole('button', { name: 'Modo oscuro' });
   await expect(theme).toHaveAttribute('aria-pressed', 'false');
   await theme.click();

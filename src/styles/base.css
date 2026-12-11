@@ -105,6 +105,7 @@
   .site-symbol { display: grid; width: 2.25rem; height: 2.25rem; flex: 0 0 auto; place-items: center; color: var(--on-accent); background: var(--accent); border-radius: .65rem; }
   .landing { display: grid; align-content: center; justify-items: start; gap: 1rem; min-height: 80vh; }
   .landing h1 { font-size: clamp(2rem, 7vw, 4rem); }
+  .landing__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

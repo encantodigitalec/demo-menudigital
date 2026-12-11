@@ -43,6 +43,7 @@ if (theme.font === 'humanist') tokens.push('--font:Trebuchet MS,system-ui,sans-s
   if (toggle && menu) {
     const palettes: Record<'light' | 'dark', [string, string][]> = JSON.parse(toggle.dataset['palettes']!);
     const key = `menus:v1:${toggle.dataset['slug']}:theme`;
+    const selectedTheme = new URLSearchParams(window.location.search).get('tema');
 
     const setTheme = (mode: 'light' | 'dark') => {
       for (const [name, value] of palettes[mode]) menu.style.setProperty(name, value);
@@ -50,14 +51,23 @@ if (theme.font === 'humanist') tokens.push('--font:Trebuchet MS,system-ui,sans-s
       toggle.setAttribute('aria-pressed', String(mode === 'dark'));
     };
 
-    try {
-      const saved = localStorage.getItem(key);
-      if (saved === 'light' || saved === 'dark') setTheme(saved);
-    } catch { /* The toggle also works when storage is blocked. */ }
+    if (selectedTheme === 'claro' || selectedTheme === 'oscuro') {
+      setTheme(selectedTheme === 'oscuro' ? 'dark' : 'light');
+    } else {
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved === 'light' || saved === 'dark') setTheme(saved);
+      } catch { /* The toggle also works when storage is blocked. */ }
+    }
 
     toggle.addEventListener('click', () => {
       const mode = menu.dataset['theme'] === 'dark' ? 'light' : 'dark';
       setTheme(mode);
+      if (selectedTheme === 'claro' || selectedTheme === 'oscuro') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('tema', mode === 'dark' ? 'oscuro' : 'claro');
+        history.replaceState(history.state, '', url);
+      }
       try { localStorage.setItem(key, mode); } catch { /* Keep the active theme. */ }
     });
     toggle.hidden = false;
